@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #09090F;
+  --color-surface: #14141D;
+  --color-card: #191923;
+  --color-elevated: #20202C;
+  --color-accent: #FF2D55;
+  --color-accent-soft: #FF5A7A;
+  --color-ink: #FFFFFF;
+  --color-ink-secondary: #A1A1AA;
+  --color-ink-muted: #71717A;
+  --color-line: #272734;
+  --color-line-strong: #363647;
+  --color-status-success: #22C55E;
+  --color-status-warning: #F59E0B;
+  --color-status-danger: #EF4444;
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    letter-spacing: 0.005em;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.bg-brand-gradient {
+  background-image: var(--gradient-brand-primary);
+}
+
+.text-brand-gradient {
+  background-image: var(--gradient-brand-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-surface {
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(12px);
+}
+
+.shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+.shadow-preview {
+  box-shadow: var(--shadow-preview);
+}
+
+.shadow-modal {
+  box-shadow: var(--shadow-modal);
+}
+
+.shadow-accent-sm {
+  box-shadow: var(--shadow-accent-sm);
+}
+
+.ambient-hero-red {
+  background: radial-gradient(
+    58% 52% at 72% 18%,
+    rgba(255, 45, 85, 0.14) 0%,
+    rgba(255, 90, 122, 0.05) 45%,
+    rgba(9, 9, 15, 0) 100%
+  );
+}
+
+.ambient-cta-red {
+  background: radial-gradient(
+    50% 80% at 85% 50%,
+    rgba(255, 45, 85, 0.14) 0%,
+    rgba(255, 90, 122, 0.05) 45%,
+    rgba(25, 25, 35, 0) 100%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

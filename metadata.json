@@ -1,0 +1,8 @@
+{
+  "name": "AUTOPILOT AI",
+  "description": "Your Work. Your AI Workforce. One Platform. Enterprise AI workforce orchestration and workflow platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
